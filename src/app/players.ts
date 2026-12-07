@@ -23,7 +23,7 @@ export const PLAYER_ALIASES: Record<string, string[]> = {
     'The Transfer Portal',
     'Fuck it Burks down there somewhere!',
   ],
-  'Katie Muzzio': ['Kathryn Muzzio', 'Katie', 'The Original Katie (W)'],
+  'Katie Muzzio': ['Kathryn Muzzio', 'Katie'],
   'Alex Kassouf': ['Alex'],
   'Parker K': ['Parker'],
 };
@@ -40,6 +40,7 @@ export const HIDDEN_PLAYERS = [
   'Katie W',
   'Leslie Warford',
   'Kellie',
+  'The Original Katie (W)',
 ];
 
 const normalize = (name: string) =>
