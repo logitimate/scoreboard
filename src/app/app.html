@@ -1,0 +1,212 @@
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <p class="eyebrow">★ Bowl Pick'em · Since 2012 ★</p>
+      <h1>Livingston Bowl</h1>
+    </div>
+    <pwa-install manifestpath="manifest.webmanifest"></pwa-install>
+  </div>
+  <div class="stripes" aria-hidden="true"></div>
+</header>
+
+<nav class="season-rail" aria-label="Season">
+  <button type="button" class="ticket all-time" [attr.aria-pressed]="view() === allTimeView"
+          (click)="selectView(allTimeView)">
+    <mat-icon aria-hidden="true">emoji_events</mat-icon>
+    All-Time
+  </button>
+  @for (s of seasons; track s.label) {
+    <button type="button" class="ticket" [attr.aria-pressed]="view() === s" (click)="selectView(s)">
+      {{ s.label }}
+    </button>
+  }
+</nav>
+
+<main class="board">
+  @if (season(); as season) {
+    <section class="panel" aria-labelledby="standings-title">
+      <div class="panel-head">
+        <h2 id="standings-title"><span class="season-label">{{ season.label }}</span> Standings</h2>
+        @if (userPicks().length) {
+          <label class="compare">
+            <span>Compare picks with</span>
+            <select (change)="selectCompare($any($event.target).value)">
+              <option value="" [selected]="!comparing()">Nobody</option>
+              @for (user of userPicks(); track user.row) {
+                <option [value]="user.row" [selected]="selectedRow() === user.row">{{ user.name }}</option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      @if (sheet.isLoading() && !userPicks().length) {
+        <div class="status" role="status">
+          <div class="bulbs" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p>Warming up the scoreboard…</p>
+        </div>
+      } @else if (sheet.error()) {
+        <div class="status" role="alert">
+          <p class="status-title">Rain delay</p>
+          <p>Couldn't load the {{ season.label }} sheet. Make sure it's shared as "Anyone with the link can view".</p>
+        </div>
+      } @else if (!userPicks().length) {
+        <div class="status">
+          <p class="status-title">Pregame</p>
+          <p>No picks have been submitted for {{ season.label }} yet.</p>
+        </div>
+      } @else {
+        <div class="scoreboard" [class.comparing]="comparing()">
+          <div class="board-row board-labels" aria-hidden="true">
+            <span>#</span>
+            <span>Player</span>
+            <span class="num">W</span>
+            <span class="num">L</span>
+            @if (comparing()) {
+              <span class="num" title="Undecided games picked differently">Diff</span>
+            }
+            <span></span>
+          </div>
+          <ol class="standings">
+            @for (user of userPicks(); track user.row; let i = $index) {
+              <li class="entry" [class.leader]="seasonRanks()[i] === 1" [class.selected]="selectedRow() === user.row">
+                <button type="button" class="board-row" (click)="toggleExpanded(user)"
+                        [attr.aria-expanded]="expandedRow() === user.row"
+                        [attr.aria-controls]="'picks-' + user.row">
+                  <span class="rank">{{ seasonRanks()[i] }}</span>
+                  <span class="name">{{ user.name }}</span>
+                  <span class="num lamp">
+                    <span class="sr-only">Wins </span>{{ user.wins }}
+                  </span>
+                  <span class="num lamp dim">
+                    <span class="sr-only">Losses </span>{{ user.losses }}
+                  </span>
+                  @if (comparing()) {
+                    <span class="num lamp diff">
+                      @if (selectedRow() === user.row) {
+                        <span class="sr-only">Comparing with this player</span><span aria-hidden="true">—</span>
+                      } @else {
+                        <span class="sr-only">Different picks </span>{{ differences().get(user.row) }}
+                      }
+                    </span>
+                  }
+                  <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
+                </button>
+                <div class="drawer" [id]="'picks-' + user.row" [class.open]="expandedRow() === user.row"
+                     [attr.inert]="expandedRow() === user.row ? null : ''">
+                  <div class="drawer-inner">
+                    <ul class="picks">
+                      @for (pick of user.picks; track pick.col) {
+                        <li class="pick" [class.win]="pick.win" [class.loss]="pick.loss">
+                          <div class="pick-text">
+                            <span class="bowl">{{ pick.bowl }}</span>
+                            @if (pick.detail) {
+                              <span class="detail">{{ pick.detail }}</span>
+                            }
+                            <span class="choice">{{ pickLabel(pick.pick) }}</span>
+                          </div>
+                          @if (pick.win) {
+                            <span class="stamp" aria-label="Win">W</span>
+                          } @else if (pick.loss) {
+                            <span class="stamp" aria-label="Loss">L</span>
+                          }
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            }
+          </ol>
+        </div>
+      }
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="all-time-title">
+      <div class="panel-head">
+        <h2 id="all-time-title"><span class="season-label">All-Time</span> Records</h2>
+        <p class="panel-note">Ranked by season wins, then total wins</p>
+      </div>
+
+      @if (allSheets.isLoading() && !allTime().length) {
+        <div class="status" role="status">
+          <div class="bulbs" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p>Pulling every season from the archives…</p>
+        </div>
+      } @else {
+        @if (failedSeasons().length) {
+          <p class="notice" role="alert">
+            Couldn't load {{ failedSeasons().join(', ') }}, so those seasons aren't counted.
+          </p>
+        }
+        <div class="scoreboard all-time-board">
+          <div class="board-row board-labels" aria-hidden="true">
+            <span>#</span>
+            <span>Player</span>
+            <span class="num">Titles</span>
+            <span class="num">W-L</span>
+            <span class="num">Pct</span>
+            <span></span>
+          </div>
+          <ol class="standings">
+            @for (player of allTime(); track player.key; let i = $index) {
+              <li class="entry" [class.leader]="allTimeRanks()[i] === 1">
+                <button type="button" class="board-row" (click)="toggleExpandedPlayer(player.key)"
+                        [attr.aria-expanded]="expandedPlayer() === player.key"
+                        [attr.aria-controls]="'seasons-' + player.key">
+                  <span class="rank">{{ allTimeRanks()[i] }}</span>
+                  <span class="name">
+                    {{ player.name }}
+                    <span class="sub">{{ player.seasons.length }} {{ player.seasons.length === 1 ? 'season' : 'seasons' }}</span>
+                  </span>
+                  <span class="num lamp titles">
+                    <span class="sr-only">Season wins </span>
+                    @if (player.titles) {
+                      <mat-icon aria-hidden="true">emoji_events</mat-icon>{{ player.titles }}
+                    } @else {
+                      <span class="dim">0</span>
+                    }
+                  </span>
+                  <span class="num lamp record">
+                    <span class="sr-only">Record </span>{{ player.wins }}<span class="dash">-</span>{{ player.losses }}
+                  </span>
+                  <span class="num lamp dim">
+                    <span class="sr-only">Win percentage </span>{{ pct(player.winPct) }}
+                  </span>
+                  <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
+                </button>
+                <div class="drawer" [id]="'seasons-' + player.key" [class.open]="expandedPlayer() === player.key"
+                     [attr.inert]="expandedPlayer() === player.key ? null : ''">
+                  <div class="drawer-inner">
+                    <ul class="season-log">
+                      @for (s of player.seasons; track s.season) {
+                        <li [class.champ]="s.champion">
+                          <span class="log-season">{{ s.season }}</span>
+                          <span class="log-record">{{ s.wins }}-{{ s.losses }}</span>
+                          <span class="log-note">
+                            @if (s.champion) {
+                              <span class="pennant">Champion</span>
+                            }
+                            @if (s.name !== player.name) {
+                              <span class="alias">as {{ s.name }}</span>
+                            }
+                          </span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            }
+          </ol>
+        </div>
+      }
+    </section>
+  }
+</main>
+
+@if (season() ? userPicks().length : allTime().length) {
+  <footer class="footer">
+    <span>{{ season() ? 'Tap a player to see their picks' : 'Tap a player to see each season' }}</span>
+  </footer>
+}

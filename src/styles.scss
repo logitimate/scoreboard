@@ -1,13 +1,92 @@
-/* You can add global styles to this file, and also import other style files */
-@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
-@import '~bootstrap/scss/bootstrap';
-@import '~material-design-icons/iconfont/material-icons.css';
+@use '@angular/material' as mat;
 
-html, body {
-  height: 100%;
+:root {
+  color-scheme: light;
+  --paper: #f2e8d2;
+  --paper-deep: #e6d6b4;
+  --card: #fbf6ea;
+  --ink: #1e2620;
+  --ink-soft: #5c5a4c;
+  --rule: #cbb68c;
+  --board: #1c3a2d;
+  --board-deep: #132a20;
+  --board-line: #2d5242;
+  --board-text: #f3ead2;
+  --lamp: #ffc23a;
+  --lamp-glow: rgba(255, 194, 58, 0.45);
+  --orange: #d4572a;
+  --gold: #d9a521;
+  --win: #2f7d4a;
+  --loss: #b63328;
+  --focus: #d4572a;
+  --shadow: rgba(30, 38, 32, 0.22);
+
+  --font-display: 'Alfa Slab One', 'Rockwell', Georgia, serif;
+  --font-label: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  @include mat.theme((
+    color: mat.$orange-palette,
+    typography: Oswald,
+    density: 0,
+  ));
+  @include mat.snack-bar-overrides((
+    container-color: var(--board),
+    supporting-text-color: var(--board-text),
+    button-color: var(--lamp),
+  ));
+}
+
+@mixin dark-tokens {
+  color-scheme: dark;
+  --paper: #121915;
+  --paper-deep: #0c120f;
+  --card: #1b241f;
+  --ink: #efe5cc;
+  --ink-soft: #a9a38f;
+  --rule: #3b4a40;
+  --board: #17301f;
+  --board-deep: #0f2117;
+  --board-line: #29483a;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --win: #5cbf7c;
+  --loss: #ef6a5c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background-color: var(--paper);
+  // Faint halftone dots, like old newsprint.
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }

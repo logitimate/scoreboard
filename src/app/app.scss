@@ -1,0 +1,697 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ---------- Masthead ----------
+
+.masthead {
+  background: var(--board);
+  color: var(--board-text);
+  box-shadow: 0 2px 0 var(--board-deep);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px 14px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 7.4vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--orange);
+}
+
+// Jersey stripes under the masthead.
+.stripes {
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    var(--orange) 0 5px,
+    var(--board-text) 5px 8px,
+    var(--gold) 8px 14px
+  );
+}
+
+// ---------- Season tickets ----------
+
+.season-rail {
+  display: flex;
+  gap: 8px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+  }
+}
+
+.ticket {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  scroll-snap-align: center;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  // Notches on both ends like a torn ticket stub.
+  mask:
+    radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--gold);
+  }
+
+  &:hover {
+    border-color: var(--orange);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff8e8;
+
+    mat-icon {
+      color: #fff8e8;
+    }
+  }
+}
+
+// ---------- Panel ----------
+
+.board {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 12px 24px;
+
+  @media (min-width: 600px) {
+    padding: 0 16px 32px;
+  }
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 4px 4px 14px;
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.season-label {
+  color: var(--orange);
+}
+
+.panel-note {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+  max-width: 320px;
+
+  > span {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  select {
+    min-height: 44px;
+    padding: 0 40px 0 12px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--card)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4572a' stroke-width='2.5' fill='none'/%3E%3C/svg%3E")
+      no-repeat right 14px center;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    appearance: none;
+  }
+
+  @media (max-width: 599px) {
+    max-width: none;
+  }
+}
+
+// ---------- Scoreboard ----------
+
+.scoreboard {
+  --cols: 1.75rem minmax(0, 1fr) 2.75rem 2.75rem 1.25rem;
+  overflow: hidden;
+  border: 3px solid var(--board-deep);
+  border-radius: 8px;
+  background: var(--board);
+  color: var(--board-text);
+  box-shadow:
+    inset 0 0 0 2px var(--board-line),
+    5px 5px 0 var(--shadow);
+
+  &.comparing {
+    --cols: 1.75rem minmax(0, 1fr) 2.5rem 2.5rem 2.75rem 1.25rem;
+  }
+
+  &.all-time-board {
+    --cols: 1.75rem minmax(0, 1fr) 2.75rem 4.5rem 2.75rem 1.25rem;
+  }
+
+  @media (min-width: 600px) {
+    --cols: 2.5rem minmax(0, 1fr) 4rem 4rem 1.5rem;
+
+    &.comparing {
+      --cols: 2.5rem minmax(0, 1fr) 4rem 4rem 4rem 1.5rem;
+    }
+
+    &.all-time-board {
+      --cols: 2.5rem minmax(0, 1fr) 4.5rem 6rem 4rem 1.5rem;
+    }
+  }
+}
+
+.standings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+
+  @media (min-width: 600px) {
+    gap: 10px;
+    padding: 8px 16px;
+  }
+}
+
+.board-labels {
+  min-height: 0;
+  padding-top: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--board-line);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--board-text) 65%, transparent);
+}
+
+.num {
+  text-align: center;
+}
+
+.entry {
+  border-bottom: 1px solid var(--board-line);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  > .board-row {
+    cursor: pointer;
+    transition: background-color 150ms;
+
+    &:hover {
+      background: var(--board-deep);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  &.selected > .board-row {
+    background: color-mix(in srgb, var(--lamp) 14%, transparent);
+  }
+}
+
+.rank {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--board-line);
+  border-radius: 50%;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  @media (min-width: 600px) {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .leader & {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #1e2620;
+  }
+}
+
+.name {
+  overflow-wrap: anywhere;
+  font-family: var(--font-label);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+
+  @media (min-width: 600px) {
+    font-size: 1.2rem;
+  }
+
+  .sub {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--board-text) 60%, transparent);
+  }
+}
+
+// Amber scoreboard bulbs.
+.lamp {
+  font-family: var(--font-label);
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--lamp);
+  text-shadow: 0 0 8px var(--lamp-glow);
+
+  @media (min-width: 600px) {
+    font-size: 1.6rem;
+  }
+
+  &.dim,
+  .dim {
+    color: color-mix(in srgb, var(--lamp) 60%, var(--board));
+    text-shadow: none;
+  }
+
+  &.diff {
+    color: #ff8a5c;
+    text-shadow: 0 0 8px rgba(255, 138, 92, 0.45);
+  }
+
+  &.record {
+    font-size: 1.1rem;
+    white-space: nowrap;
+
+    @media (min-width: 600px) {
+      font-size: 1.4rem;
+    }
+  }
+
+  &.titles {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+
+    mat-icon {
+      width: 1em;
+      height: 1em;
+      font-size: 0.85em;
+      color: var(--gold);
+    }
+  }
+
+  .dash {
+    margin: 0 1px;
+    opacity: 0.6;
+  }
+}
+
+.chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1.25rem;
+  color: color-mix(in srgb, var(--board-text) 55%, transparent);
+  transition: transform 225ms;
+
+  [aria-expanded='true'] > & {
+    transform: rotate(180deg);
+    color: var(--lamp);
+  }
+}
+
+// ---------- Expanding drawer ----------
+
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 225ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
+}
+
+.drawer-inner {
+  overflow: hidden;
+  background: var(--paper-deep);
+  color: var(--ink);
+
+  .open > & {
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+
+  @media (min-width: 600px) {
+    padding: 16px;
+  }
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--rule);
+  border-radius: 3px;
+  background: var(--card);
+
+  &.win {
+    border-left-color: var(--win);
+  }
+
+  &.loss {
+    border-left-color: var(--loss);
+  }
+}
+
+.pick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bowl {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail {
+  font-size: 0.82rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+.choice {
+  margin-top: 2px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+// Rubber-stamp result.
+.stamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  transform: rotate(-12deg);
+
+  .win > & {
+    color: var(--win);
+  }
+
+  .loss > & {
+    color: var(--loss);
+  }
+}
+
+// ---------- All-time season log ----------
+
+.season-log {
+  margin: 0;
+  padding: 8px 12px 12px;
+  list-style: none;
+
+  @media (min-width: 600px) {
+    padding: 12px 16px 16px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem 3.75rem 1fr;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 4px 8px;
+    border-bottom: 1px dashed var(--rule);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &.champ {
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+    }
+  }
+}
+
+.log-season {
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.log-record {
+  font-family: var(--font-label);
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.pennant {
+  padding: 2px 16px 2px 8px;
+  background: var(--gold);
+  color: #1e2620;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+}
+
+.alias {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+// ---------- States ----------
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 20px;
+  border: 3px solid var(--board-deep);
+  border-radius: 8px;
+  background: var(--board);
+  color: var(--board-text);
+  font-size: 1.1rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.status-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+.bulbs {
+  display: flex;
+  gap: 10px;
+
+  span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--lamp);
+    box-shadow: 0 0 10px var(--lamp-glow);
+    animation: blink 1.2s infinite ease-in-out;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.notice {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 5px solid var(--orange);
+  background: var(--card);
+}
+
+.footer {
+  padding: 8px 16px max(24px, env(safe-area-inset-bottom));
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .chevron,
+  .ticket,
+  .entry > .board-row {
+    transition: none;
+  }
+
+  .bulbs span {
+    animation: none;
+    opacity: 1;
+  }
+}
