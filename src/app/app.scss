@@ -537,6 +537,252 @@ h2 {
   .loss > & {
     color: var(--loss);
   }
+
+  &.mini {
+    width: 1.45rem;
+    height: 1.45rem;
+    border-width: 1.5px;
+    font-size: 0.7rem;
+  }
+
+  .win & {
+    color: var(--win);
+  }
+
+  .loss & {
+    color: var(--loss);
+  }
+}
+
+// ---------- Picks / bracket switch ----------
+
+.view-switch {
+  display: flex;
+  gap: 0;
+  margin: 12px 12px 0;
+  width: fit-content;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+
+  @media (min-width: 600px) {
+    margin: 16px 16px 0;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    & + button {
+      border-left: 2px solid var(--ink);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
+}
+
+// ---------- Bracket ----------
+
+.bracket {
+  --gap: 22px;
+  --line: var(--ink-soft);
+  display: grid;
+  grid-template-columns: repeat(var(--rounds), minmax(9.75rem, 1fr));
+  column-gap: var(--gap);
+  padding: 12px 12px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  // Snap columns inside the padding rather than flush against the edge.
+  scroll-padding-inline: 12px;
+  -webkit-overflow-scrolling: touch;
+
+  @media (min-width: 600px) {
+    --gap: 24px;
+    grid-template-columns: repeat(var(--rounds), minmax(10rem, 1fr));
+    padding: 16px;
+    scroll-padding-inline: 16px;
+  }
+}
+
+.round {
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.round-name {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.round-games {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 5px 0;
+}
+
+// Connector lines. A game feeding a single game draws straight across the gap; pairs draw half
+// a bracket each, meeting halfway, and the game they feed draws the stub into it.
+.feeds-single .slot::after,
+.feeds-pair .slot::after,
+.fed-by-pair .slot::before {
+  content: '';
+  position: absolute;
+  border-color: var(--line);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.feeds-single .slot::after {
+  top: 50%;
+  left: 100%;
+  width: var(--gap);
+  border-top-width: 2px;
+}
+
+.feeds-pair .slot::after {
+  left: 100%;
+  width: calc(var(--gap) / 2);
+  height: 50%;
+  border-right-width: 2px;
+}
+
+.feeds-pair .slot:nth-child(odd)::after {
+  top: 50%;
+  border-top-width: 2px;
+  border-top-right-radius: 6px;
+}
+
+.feeds-pair .slot:nth-child(even)::after {
+  top: 0;
+  border-bottom-width: 2px;
+  border-bottom-right-radius: 6px;
+}
+
+.fed-by-pair .slot::before {
+  top: 50%;
+  right: 100%;
+  width: calc(var(--gap) / 2);
+  border-top-width: 2px;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--rule);
+  border-radius: 3px;
+  background: var(--card);
+
+  &.win {
+    border-left-color: var(--win);
+  }
+
+  &.loss {
+    border-left-color: var(--loss);
+
+    .game-team {
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--loss) 70%, transparent);
+    }
+  }
+
+  &.title-game {
+    border-color: var(--gold);
+    border-width: 2px 2px 2px 5px;
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+}
+
+.game-bowl {
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.game-date {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+.game-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.game-team {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.champ-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+
+  mat-icon {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+  }
 }
 
 // ---------- All-time season log ----------

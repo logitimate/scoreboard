@@ -95,24 +95,73 @@
                 <div class="drawer" [id]="'picks-' + user.row" [class.open]="expandedRow() === user.row"
                      [attr.inert]="expandedRow() === user.row ? null : ''">
                   <div class="drawer-inner">
-                    <ul class="picks">
-                      @for (pick of user.picks; track pick.col) {
-                        <li class="pick" [class.win]="pick.win" [class.loss]="pick.loss">
-                          <div class="pick-text">
-                            <span class="bowl">{{ pick.bowl }}</span>
-                            @if (pick.detail) {
-                              <span class="detail">{{ pick.detail }}</span>
-                            }
-                            <span class="choice">{{ pickLabel(pick.pick) }}</span>
-                          </div>
-                          @if (pick.win) {
-                            <span class="stamp" aria-label="Win">W</span>
-                          } @else if (pick.loss) {
-                            <span class="stamp" aria-label="Loss">L</span>
+                    @if (bracket(); as rounds) {
+                      <div class="view-switch" role="group" aria-label="Show">
+                        <button type="button" [attr.aria-pressed]="pickView() === 'list'" (click)="pickView.set('list')">
+                          All Picks
+                        </button>
+                        <button type="button" [attr.aria-pressed]="pickView() === 'bracket'" (click)="pickView.set('bracket')">
+                          <mat-icon aria-hidden="true">account_tree</mat-icon>
+                          Bracket
+                        </button>
+                      </div>
+                      @if (pickView() === 'bracket') {
+                        <div class="bracket" [style.--rounds]="rounds.length">
+                          @for (round of rounds; track round.name; let r = $index, lastRound = $last) {
+                            <section class="round" [class.feeds-pair]="round.feedsPair"
+                                     [class.feeds-single]="!lastRound && !round.feedsPair"
+                                     [class.fed-by-pair]="r > 0 && rounds[r - 1].feedsPair"
+                                     [attr.aria-label]="round.name">
+                              <h3 class="round-name">{{ round.name }}</h3>
+                              <ul class="round-games">
+                                @for (game of round.games; track game.col) {
+                                  @let pick = pickFor(user, game.col);
+                                  <li class="slot">
+                                    <div class="game" [class.win]="pick?.win" [class.loss]="pick?.loss" [class.title-game]="lastRound">
+                                      <span class="game-bowl">{{ game.bowl }}</span>
+                                      @if (game.date) {
+                                        <span class="game-date">{{ game.date }}</span>
+                                      }
+                                      <span class="game-pick">
+                                        <span class="game-team">{{ pickLabel(pick?.pick ?? '') }}</span>
+                                        @if (pick?.win) {
+                                          <span class="stamp mini" aria-label="Win">W</span>
+                                        } @else if (pick?.loss) {
+                                          <span class="stamp mini" aria-label="Loss">L</span>
+                                        }
+                                      </span>
+                                      @if (lastRound) {
+                                        <span class="champ-tag"><mat-icon aria-hidden="true">emoji_events</mat-icon>Title pick</span>
+                                      }
+                                    </div>
+                                  </li>
+                                }
+                              </ul>
+                            </section>
                           }
-                        </li>
+                        </div>
                       }
-                    </ul>
+                    }
+                    @if (!bracket() || pickView() === 'list') {
+                      <ul class="picks">
+                        @for (pick of user.picks; track pick.col) {
+                          <li class="pick" [class.win]="pick.win" [class.loss]="pick.loss">
+                            <div class="pick-text">
+                              <span class="bowl">{{ pick.bowl }}</span>
+                              @if (pick.detail) {
+                                <span class="detail">{{ pick.detail }}</span>
+                              }
+                              <span class="choice">{{ pickLabel(pick.pick) }}</span>
+                            </div>
+                            @if (pick.win) {
+                              <span class="stamp" aria-label="Win">W</span>
+                            } @else if (pick.loss) {
+                              <span class="stamp" aria-label="Loss">L</span>
+                            }
+                          </li>
+                        }
+                      </ul>
+                    }
                   </div>
                 </div>
               </li>

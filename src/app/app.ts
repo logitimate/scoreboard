@@ -17,7 +17,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { catchError, forkJoin, map, of } from 'rxjs';
 import { allGamesDecided, allTimeRecords, PlayerRecord } from './all-time';
 import { countDifferences, parsePicks, sheetCsvUrl } from './bowl-sheet';
-import { UserPicks } from './dtos/user-picks';
+import { buildBracket } from './bracket';
+import { PickData, UserPicks } from './dtos/user-picks';
 import { Season, SEASONS } from './seasons';
 
 const ALL_TIME = 'all-time';
@@ -50,6 +51,8 @@ export class App implements OnInit {
   protected readonly selectedRow = signal<number | null>(null);
   protected readonly expandedRow = signal<number | null>(null);
   protected readonly expandedPlayer = signal<string | null>(null);
+  /** Kept across players so flipping through brackets doesn't reset to the list. */
+  protected readonly pickView = signal<'list' | 'bracket'>('list');
 
   protected readonly sheet = httpResource.text(() => {
     const season = this.season();
@@ -81,6 +84,8 @@ export class App implements OnInit {
     const csv = this.sheet.hasValue() ? this.sheet.value() : '';
     return parsePicks(csv).sort((a, b) => b.wins - a.wins || a.losses - b.losses);
   });
+
+  protected readonly bracket = computed(() => buildBracket(this.userPicks()));
 
   protected readonly seasonRanks = computed(() =>
     competitionRanks(this.userPicks(), (a, b) => a.wins === b.wins && a.losses === b.losses),
@@ -162,6 +167,10 @@ export class App implements OnInit {
 
   protected toggleExpandedPlayer(key: string): void {
     this.expandedPlayer.update(current => (current === key ? null : key));
+  }
+
+  protected pickFor(user: UserPicks, col: number): PickData | undefined {
+    return user.picks.find(p => p.col === col);
   }
 
   /** The pick without its "(W)"/"(L)" marker, which the stamp already shows. */
