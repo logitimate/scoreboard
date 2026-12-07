@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796668523588,
+  "timestamp": 1796668883842,
   "index": "/scoreboard/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/scoreboard/favicon.ico",
         "/scoreboard/index.html",
-        "/scoreboard/main-BBGF5B3V.js",
+        "/scoreboard/main-FE6Z4OUG.js",
         "/scoreboard/manifest.webmanifest",
         "/scoreboard/styles-YRKRKCJG.css"
       ],
@@ -52,8 +52,8 @@
     "/scoreboard/assets/icons/icon-96x96.png": "3914125a4b445bf111c5627875fc190f560daa41",
     "/scoreboard/assets/icons/icon.svg": "43e42a25c0726e10b946c1197f2ac27a995bb040",
     "/scoreboard/favicon.ico": "22f6a4a3bcaafafb0254e0f2fa4ceb89e505e8b2",
-    "/scoreboard/index.html": "7ddf7c70d80e478aaf6490f1cb2aced4246eff14",
-    "/scoreboard/main-BBGF5B3V.js": "10f3552e90c8cada35d209372da5fe3d5dfaa2a8",
+    "/scoreboard/index.html": "543122a0fc6a352d0c33cf1e89f834cff8124134",
+    "/scoreboard/main-FE6Z4OUG.js": "3af38aba8c6a3c7a18535602c397ffcca7772ca4",
     "/scoreboard/manifest.webmanifest": "8759d43d184e954e4c889409ab276934c84860cc",
     "/scoreboard/styles-YRKRKCJG.css": "fec2d6aefe5ea3f715388cb8f73e30996e1b9158"
   },
